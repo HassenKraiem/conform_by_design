@@ -8,8 +8,8 @@ const json = (status: number, body: unknown) =>
 
 async function handler(request: Request): Promise<Response> {
   if (request.method !== 'GET') return json(405, { error: 'GET only' })
-  const url = process.env.SUPABASE_URL
-  const key = process.env.SUPABASE_SECRET_KEY
+  const url = process.env.CBD_SUPABASE_URL ?? process.env.SUPABASE_URL
+  const key = process.env.CBD_SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SECRET_KEY
   if (!url || !key) return json(503, { error: 'Statistiques indisponibles' })
   const headers = { apikey: key, Authorization: `Bearer ${key}` }
 

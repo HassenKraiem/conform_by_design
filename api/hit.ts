@@ -27,8 +27,8 @@ async function handler(request: Request): Promise<Response> {
   path = path.replace(/\.html$/, '').replace(/\/index$/, '/') || '/'
   if (!PAGES.has(path as string)) return reply(400)
 
-  const url = process.env.SUPABASE_URL
-  const key = process.env.SUPABASE_SECRET_KEY
+  const url = process.env.CBD_SUPABASE_URL ?? process.env.SUPABASE_URL
+  const key = process.env.CBD_SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SECRET_KEY
   if (!url || !key) return reply(503)
   const headers = { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' }
 
