@@ -1,0 +1,41 @@
+<!--
+title: L'inspecteur Tracker — Conforme by Design
+description: Un inspecteur fouille ton navigateur en direct à la recherche de cookies, de stockage et de requêtes vers des tiers.
+share: J'ai lâché un inspecteur sur ce site pour trouver des trackers. Il est au chômage.
+scripts: detective.js
+-->
+<section class="hero">
+  <div>
+    <p class="kicker">Enquête en direct</p>
+    <h1>L'inspecteur Tracker</h1>
+    <p class="lead">Il a traqué des pixels Facebook sur des sites de recettes, des cookies publicitaires sur des sites de mairies, des scripts « d'analyse » qui pesaient plus lourd que la page. Aujourd'hui, il fouille <strong>ce site</strong>, dans <strong>ton</strong> navigateur.</p>
+  </div>
+  <img src="/img/detective.svg" alt="" width="240" height="240" class="wobble" />
+</section>
+
+<div class="terminal" data-terminal aria-live="polite">Chargement de la loupe…</div>
+<p class="verdict" data-verdict aria-live="polite"></p>
+<p><button type="button" data-rescan>Relancer l'enquête</button></p>
+
+<h2>Ce que l'inspecteur vérifie (et pourquoi)</h2>
+<div class="grid">
+  <div class="card">
+    <h3>🍪 Les cookies</h3>
+    <p>Un cookie est un petit fichier que le site dépose dans ton navigateur et relit à chaque visite. Utile pour un panier d'achat, redoutable pour te reconnaître de site en site. La loi (article 82 de la loi Informatique et Libertés) impose ton accord avant tout dépôt qui n'est pas strictement nécessaire.</p>
+  </div>
+  <div class="card">
+    <h3>💾 Le stockage local</h3>
+    <p><code>localStorage</code>, <code>sessionStorage</code>, IndexedDB&nbsp;: des cousins du cookie, soumis à la même règle. Ici, une seule clé peut apparaître&nbsp;: <code>cbd-optout</code>, et seulement si <em>toi</em> tu as cliqué sur «&nbsp;Ne pas me compter&nbsp;».</p>
+  </div>
+  <div class="card">
+    <h3>🌐 Les domaines tiers</h3>
+    <p>Une police Google, une vidéo YouTube, un bouton «&nbsp;J'aime&nbsp;»&nbsp;: chacun envoie ton adresse IP et la page visitée à une autre entreprise, avant même que tu cliques. Ici, toutes les requêtes doivent rester sur notre propre domaine.</p>
+  </div>
+</div>
+
+<div class="meme">
+  <div class="emoji" aria-hidden="true">🕵️‍♂️💤</div>
+  <p class="cap">Quand tu cherches des trackers</p>
+  <p class="cap">mais le site a été conçu correctement</p>
+</div>
+<p class="fineprint">L'enquête se déroule entièrement dans ton navigateur. Son résultat n'est envoyé nulle part. Tu peux aussi vérifier toi-même&nbsp;: outils de développement → onglet Réseau et onglet Application.</p>

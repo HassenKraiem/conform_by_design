@@ -1,0 +1,9 @@
+{
+  "name": "conforme-by-design",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs && npx vercel dev"
+  }
+}

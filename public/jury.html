@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page de test du jury — Conforme by Design</title>
+    <meta name="description" content="Page de test pour vérifier que la mesure d'audience enregistre réellement les visites." />
+    <link rel="canonical" href="https://conforme-by-design.vercel.app/jury" />
+    <meta property="og:title" content="Page de test du jury — Conforme by Design" />
+    <meta property="og:description" content="Page de test pour vérifier que la mesure d'audience enregistre réellement les visites." />
+    <meta property="og:url" content="https://conforme-by-design.vercel.app/jury" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://conforme-by-design.vercel.app/img/og.png" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/measure.js" defer></script>
+    <script src="/js/site.js" defer></script>
+    <script src="/js/jury.js" defer></script>
+  </head>
+  <body data-page="jury">
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="top">
+      <a class="logo" href="/" aria-label="Conforme by Design, accueil">
+        <img src="/img/favicon.svg" alt="" width="32" height="32" />
+        <span>Conforme <em>by Design</em></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="/detective">L'inspecteur</a>
+        <a href="/cookies">Les cookies</a>
+        <a href="/droits">Tes droits</a>
+        <a href="/stats">Statistiques</a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+<p class="kicker">Bonjour le jury 👋</p>
+<h1>Page de test de la mesure d'audience</h1>
+<p class="lead">Votre visite de cette page vient d'être envoyée à notre compteur. Vérifiez qu'elle apparaît dans les statistiques&nbsp;:</p>
+
+<div class="card">
+  <p data-jury-status aria-live="polite">Envoi en cours…</p>
+  <ol>
+    <li>Notez l'heure affichée ci-dessus.</li>
+    <li>Ouvrez les <a href="/stats">statistiques publiques</a> (accès libre, sans compte).</li>
+    <li>Dans « Les 30 dernières visites », la ligne <code>/jury</code> à cette minute apparaît en haut, suivie de <code>/stats</code>. Le compteur «&nbsp;/jury&nbsp;» du tableau a augmenté de 1.</li>
+  </ol>
+  <p><a class="btn primary" href="/stats">Voir les statistiques →</a></p>
+</div>
+
+<div class="card">
+  <h2>Ce qui vient d'être envoyé (vraiment tout)</h2>
+  <pre class="mono">POST /api/hit
+{"p":"/jury"}</pre>
+  <p>Pas de cookie, pas d'identifiant, pas de stockage dans votre navigateur. Le serveur enregistre <code>/jury</code> et la minute, rien d'autre (ni adresse IP, ni navigateur). Vous pouvez le constater dans l'onglet Réseau des outils de développement, ou avec <a href="/detective">l'inspecteur Tracker</a>.</p>
+  <p class="fineprint">Si votre navigateur envoie Global Privacy Control ou Do Not Track, ou si vous avez cliqué «&nbsp;Ne pas me compter&nbsp;», la visite n'est volontairement pas comptée&nbsp;: le message ci-dessus vous le signale.</p>
+</div>
+    </main>
+
+    <section class="share" aria-labelledby="share-title">
+      <h2 id="share-title">Partager cette page <span class="aside">(sans qu'aucun réseau social ne le sache avant ton clic)</span></h2>
+      <ul class="share-list">
+        <li><a class="share-btn x" href="https://x.com/intent/tweet?text=La%20page%20de%20test%20du%20jury%20de%20Conforme%20by%20Design&amp;url=https%3A%2F%2Fconforme-by-design.vercel.app%2Fjury" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fconforme-by-design.vercel.app%2Fjury" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fconforme-by-design.vercel.app%2Fjury" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a class="share-btn bluesky" href="https://bsky.app/intent/compose?text=La%20page%20de%20test%20du%20jury%20de%20Conforme%20by%20Design%20https%3A%2F%2Fconforme-by-design.vercel.app%2Fjury" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+        <li><a class="share-btn whatsapp" href="https://wa.me/?text=La%20page%20de%20test%20du%20jury%20de%20Conforme%20by%20Design%20https%3A%2F%2Fconforme-by-design.vercel.app%2Fjury" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a class="share-btn mail" href="mailto:?subject=La%20page%20de%20test%20du%20jury%20de%20Conforme%20by%20Design&amp;body=https%3A%2F%2Fconforme-by-design.vercel.app%2Fjury">E-mail</a></li>
+        <li><button class="share-btn native" type="button" hidden>Partager…</button></li>
+        <li><button class="share-btn copy" type="button" data-url="https://conforme-by-design.vercel.app/jury">Copier le lien</button></li>
+      </ul>
+      <p class="fineprint">Ce sont de simples liens : aucun bouton « J'aime », aucun script ni image de réseau social n'est chargé. Le réseau choisi ne reçoit quelque chose qu'au moment où tu cliques. <a href="/confidentialite#partage">Détails</a></p>
+    </section>
+
+    <footer class="bottom">
+      <div class="optout" data-optout>
+        <p><strong>Mesure d'audience :</strong> <span data-optout-state>ta visite est comptée de façon anonyme (page + minute, rien d'autre).</span></p>
+        <button type="button" data-optout-toggle>Ne pas me compter</button>
+      </div>
+      <nav aria-label="Informations légales">
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="/confidentialite">Politique de confidentialité</a>
+        <a href="/stats">Statistiques publiques</a>
+        <a href="/jury">Page de test du jury</a>
+      </nav>
+      <p class="fineprint">Pas de bannière cookies ici. Pas parce qu'on l'a cachée : parce qu'il n'y a rien à accepter. <a href="/detective">Vérifie toi-même.</a></p>
+    </footer>
+  </body>
+</html>

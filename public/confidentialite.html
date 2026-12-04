@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Politique de confidentialité — Conforme by Design</title>
+    <meta name="description" content="Quelles données le site traite, pourquoi, sur quelle base légale, combien de temps, avec qui, et comment exercer tes droits." />
+    <link rel="canonical" href="https://conforme-by-design.vercel.app/confidentialite" />
+    <meta property="og:title" content="Politique de confidentialité — Conforme by Design" />
+    <meta property="og:description" content="Quelles données le site traite, pourquoi, sur quelle base légale, combien de temps, avec qui, et comment exercer tes droits." />
+    <meta property="og:url" content="https://conforme-by-design.vercel.app/confidentialite" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://conforme-by-design.vercel.app/img/og.png" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/measure.js" defer></script>
+    <script src="/js/site.js" defer></script>
+    
+  </head>
+  <body data-page="confidentialite">
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="top">
+      <a class="logo" href="/" aria-label="Conforme by Design, accueil">
+        <img src="/img/favicon.svg" alt="" width="32" height="32" />
+        <span>Conforme <em>by Design</em></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="/detective">L'inspecteur</a>
+        <a href="/cookies">Les cookies</a>
+        <a href="/droits">Tes droits</a>
+        <a href="/stats">Statistiques</a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+<article class="legal">
+  <h1>Politique de confidentialité</h1>
+  <p class="updated">En vigueur au 4 décembre 2026. Établie en application des articles 5, 6, 12 à 22 et 25 du Règlement (UE) 2016/679 (RGPD) et de l'article 82 de la loi n° 78-17 du 6 janvier 1978 (loi Informatique et Libertés).</p>
+
+  <h2>En bref</h2>
+  <ul>
+    <li>Aucun cookie, aucun traceur publicitaire, aucun service tiers chargé dans ton navigateur.</li>
+    <li>Une mesure d'audience anonyme&nbsp;: on enregistre <strong>la page vue et la minute</strong>, rien d'autre, pendant 13 mois.</li>
+    <li>Comme pour tout site web, notre hébergeur traite techniquement ton adresse IP pour t'envoyer les pages.</li>
+    <li>Tu peux refuser d'être compté·e en un clic (bas de page), et on respecte automatiquement les signaux Global Privacy Control / Do Not Track.</li>
+  </ul>
+
+  <h2 id="responsable">1. Responsable du traitement</h2>
+  <p>L'équipe <span class="todo">[À COMPLÉTER : nom de l'équipe]</span>, éditrice du site (voir les <a href="/mentions-legales">mentions légales</a>). Contact pour toute question sur tes données&nbsp;: <span class="todo">[À COMPLÉTER : adresse e-mail]</span>. Compte tenu de la nature du site, aucun délégué à la protection des données n'a été désigné (non obligatoire ici).</p>
+
+  <h2 id="hebergement">2. Hébergement et sécurité du site</h2>
+  <table>
+    <tr><th>Données</th><td>Adresse IP, navigateur (User-Agent), adresse de la page demandée, date et heure, traitées automatiquement à chaque requête par l'hébergeur.</td></tr>
+    <tr><th>Finalité</th><td>T'envoyer les pages du site, assurer son fonctionnement et sa sécurité (prévention des abus, diagnostic des erreurs).</td></tr>
+    <tr><th>Base légale</th><td>Intérêt légitime de l'éditeur à faire fonctionner et sécuriser son site (art. 6.1.f RGPD).</td></tr>
+    <tr><th>Durée</th><td>Les journaux techniques des fonctions serveur sont consultables par l'équipe pendant 1 heure (offre gratuite «&nbsp;Hobby&nbsp;» de Vercel). L'hébergeur conserve ses propres données d'infrastructure selon sa politique de confidentialité. Nos fonctions n'écrivent dans ces journaux aucune donnée de visite, seulement des messages d'erreur techniques.</td></tr>
+    <tr><th>Destinataire</th><td>Vercel Inc. (sous-traitant, hébergeur), États-Unis. Les fonctions serveur s'exécutent à Paris&nbsp;; les fichiers statiques sont servis par le réseau mondial de Vercel, depuis le point le plus proche de toi.</td></tr>
+  </table>
+
+  <h2 id="mesure">3. Mesure d'audience</h2>
+  <table>
+    <tr><th>Données</th><td>L'adresse de la page vue (par exemple <code>/cookies</code>) et la minute de la visite. <strong>Ne sont pas enregistrés</strong>&nbsp;: adresse IP, navigateur, page de provenance, taille d'écran, identifiant, cookie.</td></tr>
+    <tr><th>Fonctionnement</th><td>À l'ouverture d'une page, un script du site envoie une seule requête à notre propre serveur (<code>POST /api/hit</code>, contenu&nbsp;: <code>{"p":"/page"}</code>), sans cookie. Le serveur vérifie que la page fait partie du site, puis enregistre la page et la minute.</td></tr>
+    <tr><th>Finalité</th><td>Uniquement savoir combien de fois chaque page est vue, pour améliorer le site. Les statistiques sont agrégées et publiques&nbsp;: <a href="/stats">/stats</a>.</td></tr>
+    <tr><th>Base légale</th><td>Intérêt légitime de l'éditeur à connaître la fréquentation de son site (art. 6.1.f RGPD), avec un impact minimal&nbsp;: aucune donnée permettant de distinguer ou de suivre un visiteur n'est conservée.</td></tr>
+    <tr><th>Durée</th><td>13 mois, puis suppression automatique (le serveur efface les entrées de plus de 13 mois à chaque enregistrement).</td></tr>
+    <tr><th>Destinataires</th><td>L'équipe éditrice&nbsp;; Supabase Pte. Ltd. (sous-traitant, base de données hébergée dans la région <span class="todo">[À CONFIRMER : Paris, France]</span>)&nbsp;; Vercel Inc. (exécution du serveur). Aucune donnée n'est vendue, ni partagée avec un tiers, ni croisée avec d'autres données.</td></tr>
+    <tr><th>Opposition</th><td>Bouton «&nbsp;Ne pas me compter&nbsp;» en bas de chaque page&nbsp;; signaux Global Privacy Control et Do Not Track respectés automatiquement (côté navigateur et côté serveur).</td></tr>
+  </table>
+  <h3>Pourquoi aucun consentement n'est demandé</h3>
+  <p>L'article 82 de la loi Informatique et Libertés impose le consentement avant de <em>stocker</em> des informations dans ton appareil ou d'<em>accéder</em> à des informations qui y sont stockées. Notre mesure d'audience ne dépose et ne lit rien sur ton appareil&nbsp;: elle transmet seulement l'adresse de la page à notre serveur. Seule exception&nbsp;: si tu as demandé à ne pas être compté·e, le script lit ton choix (section 5), ce qui est strictement nécessaire pour le respecter.</p>
+  <p>En complément, le dispositif respecte les conditions fixées par la CNIL pour exempter de consentement une mesure d'audience&nbsp;: finalité strictement limitée à la mesure d'audience du site, pour le seul compte de l'éditeur&nbsp;; statistiques anonymes uniquement&nbsp;; aucun croisement avec d'autres traitements ni transmission à des tiers&nbsp;; aucun suivi sur d'autres sites&nbsp;; aucun traceur déposé (donc aucune durée de vie à limiter)&nbsp;; conservation de 13 mois (la CNIL fixe un maximum de 25 mois)&nbsp;; information des personnes par la présente politique.</p>
+
+  <h2 id="contact">4. Contact par e-mail</h2>
+  <table>
+    <tr><th>Données</th><td>Ton adresse e-mail, ton nom si tu le donnes, et le contenu de ton message.</td></tr>
+    <tr><th>Finalité</th><td>Répondre à ta demande, notamment l'exercice de tes droits.</td></tr>
+    <tr><th>Base légale</th><td>Obligation légale pour les demandes d'exercice de droits (art. 6.1.c et art. 12 RGPD)&nbsp;; intérêt légitime à répondre aux autres messages (art. 6.1.f).</td></tr>
+    <tr><th>Durée</th><td><span class="todo">[À COMPLÉTER : durée, par exemple 12 mois après la clôture de la demande]</span></td></tr>
+    <tr><th>Destinataires</th><td>L'équipe éditrice&nbsp;; le fournisseur de la messagerie de contact <span class="todo">[À COMPLÉTER : fournisseur et pays d'hébergement]</span>.</td></tr>
+  </table>
+
+  <h2 id="cookies">5. Cookies et autres traceurs</h2>
+  <p><strong>Le site ne dépose aucun cookie.</strong> Il n'utilise ni <code>sessionStorage</code> ni IndexedDB, et ne charge aucune ressource d'un autre domaine (polices, scripts, images, vidéos)&nbsp;: une règle de sécurité (Content-Security-Policy) l'interdit au navigateur.</p>
+  <p>Un seul élément peut être enregistré dans ton navigateur, et seulement à ta demande&nbsp;: la clé <code>cbd-optout</code> dans le <code>localStorage</code>, créée quand tu cliques «&nbsp;Ne pas me compter&nbsp;». Elle contient la date de ton choix, n'est jamais transmise, et sert uniquement à ne plus compter tes visites. Elle disparaît quand tu cliques «&nbsp;Me compter à nouveau&nbsp;», quand tu effaces les données de navigation, ou automatiquement après 13 mois. Ce stockage vise à conserver ton choix&nbsp;: il est strictement nécessaire au service que tu demandes et n'exige donc pas de consentement.</p>
+  <p>Tu peux le vérifier toi-même avec <a href="/detective">l'inspecteur Tracker</a> ou les outils de développement de ton navigateur.</p>
+
+  <h2 id="partage">6. Boutons de partage</h2>
+  <p>Les boutons X, LinkedIn, Facebook, Bluesky, WhatsApp et e-mail sont de <strong>simples liens</strong>. Aucun script, widget, bouton «&nbsp;J'aime&nbsp;» ou image de ces réseaux n'est chargé sur nos pages&nbsp;: tant que tu ne cliques pas, aucun réseau social ne reçoit d'information sur ta visite. Le bouton «&nbsp;Partager…&nbsp;» utilise le menu de partage intégré à ton appareil, et «&nbsp;Copier le lien&nbsp;» utilise ton presse-papiers, sans aucun tiers.</p>
+  <p>Quand tu cliques, ton navigateur ouvre le site du réseau choisi avec l'adresse de la page à partager. À partir de là, ce réseau traite tes données sous sa propre responsabilité et selon sa propre politique de confidentialité (il peut par exemple te reconnaître si tu y es connecté·e). Nous ne recevons aucune information en retour.</p>
+
+  <h2 id="destinataires">7. Sous-traitants et transferts hors de l'Union européenne</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Prestataire</th><th>Rôle</th><th>Localisation</th><th>Garanties</th></tr></thead>
+    <tbody>
+      <tr><td>Vercel Inc.</td><td>Hébergement du site et des fonctions serveur</td><td>Société américaine&nbsp;; fonctions à Paris, réseau de diffusion mondial</td><td>Accord de traitement des données (DPA) de Vercel&nbsp;; certification au Data Privacy Framework UE–États-Unis&nbsp;; clauses contractuelles types</td></tr>
+      <tr><td>Supabase Pte. Ltd.</td><td>Base de données de la mesure d'audience</td><td>Société singapourienne&nbsp;; base hébergée dans la région <span class="todo">[À CONFIRMER : Paris]</span> (données et sauvegardes stockées dans la région choisie)</td><td>Accord de traitement des données (DPA) intégré aux conditions de Supabase, incluant les clauses contractuelles types de la Commission européenne</td></tr>
+      <tr><td><span class="todo">[À COMPLÉTER]</span></td><td>Messagerie de contact</td><td><span class="todo">[À COMPLÉTER]</span></td><td><span class="todo">[À COMPLÉTER]</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>Ces prestataires étant des sociétés établies hors de l'UE, un accès à certaines données depuis l'étranger ne peut pas être exclu (notamment les adresses IP traitées par l'hébergeur). C'est pourquoi la mesure d'audience ne conserve aucune adresse IP ni aucun identifiant.</p>
+
+  <h2 id="securite">8. Sécurité et protection dès la conception</h2>
+  <ul>
+    <li>Connexion chiffrée (HTTPS, HSTS)&nbsp;; politique de sécurité du contenu interdisant toute ressource tierce.</li>
+    <li>Minimisation&nbsp;: seules la page et la minute sont conservées&nbsp;; la liste des pages acceptées est fermée.</li>
+    <li>La base de données n'est accessible qu'au serveur (clé secrète conservée côté serveur, accès public bloqué).</li>
+    <li>Suppression automatique après 13 mois.</li>
+  </ul>
+
+  <h2 id="droits">9. Tes droits</h2>
+  <p>Tu disposes des droits d'accès, de rectification, d'effacement, de limitation, d'opposition et, le cas échéant, de portabilité (art. 15 à 21 RGPD). Pour les exercer, écris à <span class="todo">[À COMPLÉTER : adresse e-mail]</span>. Nous répondons dans un délai d'un mois (prolongeable de deux mois pour une demande complexe, en te prévenant).</p>
+  <p>La mesure d'audience ne conserve aucune donnée permettant de t'identifier&nbsp;: nous ne pouvons donc pas retrouver tes visites, et le RGPD (art. 11) ne nous oblige pas à collecter des informations supplémentaires pour le faire. Ton droit d'opposition s'exerce simplement avec le bouton «&nbsp;Ne pas me compter&nbsp;».</p>
+  <p>Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL&nbsp;: <a href="https://www.cnil.fr/fr/plaintes" rel="noopener noreferrer">www.cnil.fr/fr/plaintes</a>, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.</p>
+
+  <h2>10. Modifications</h2>
+  <p>Cette politique est mise à jour à chaque changement du fonctionnement du site. La date en haut de page indique la dernière version.</p>
+</article>
+    </main>
+
+    <section class="share" aria-labelledby="share-title">
+      <h2 id="share-title">Partager cette page <span class="aside">(sans qu'aucun réseau social ne le sache avant ton clic)</span></h2>
+      <ul class="share-list">
+        <li><a class="share-btn x" href="https://x.com/intent/tweet?text=La%20politique%20de%20confidentialit%C3%A9%20de%20Conforme%20by%20Design%20(courte%2C%20parce%20qu'il%20n'y%20a%20pas%20grand-chose%20%C3%A0%20dire)&amp;url=https%3A%2F%2Fconforme-by-design.vercel.app%2Fconfidentialite" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fconforme-by-design.vercel.app%2Fconfidentialite" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fconforme-by-design.vercel.app%2Fconfidentialite" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a class="share-btn bluesky" href="https://bsky.app/intent/compose?text=La%20politique%20de%20confidentialit%C3%A9%20de%20Conforme%20by%20Design%20(courte%2C%20parce%20qu'il%20n'y%20a%20pas%20grand-chose%20%C3%A0%20dire)%20https%3A%2F%2Fconforme-by-design.vercel.app%2Fconfidentialite" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+        <li><a class="share-btn whatsapp" href="https://wa.me/?text=La%20politique%20de%20confidentialit%C3%A9%20de%20Conforme%20by%20Design%20(courte%2C%20parce%20qu'il%20n'y%20a%20pas%20grand-chose%20%C3%A0%20dire)%20https%3A%2F%2Fconforme-by-design.vercel.app%2Fconfidentialite" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a class="share-btn mail" href="mailto:?subject=La%20politique%20de%20confidentialit%C3%A9%20de%20Conforme%20by%20Design%20(courte%2C%20parce%20qu'il%20n'y%20a%20pas%20grand-chose%20%C3%A0%20dire)&amp;body=https%3A%2F%2Fconforme-by-design.vercel.app%2Fconfidentialite">E-mail</a></li>
+        <li><button class="share-btn native" type="button" hidden>Partager…</button></li>
+        <li><button class="share-btn copy" type="button" data-url="https://conforme-by-design.vercel.app/confidentialite">Copier le lien</button></li>
+      </ul>
+      <p class="fineprint">Ce sont de simples liens : aucun bouton « J'aime », aucun script ni image de réseau social n'est chargé. Le réseau choisi ne reçoit quelque chose qu'au moment où tu cliques. <a href="/confidentialite#partage">Détails</a></p>
+    </section>
+
+    <footer class="bottom">
+      <div class="optout" data-optout>
+        <p><strong>Mesure d'audience :</strong> <span data-optout-state>ta visite est comptée de façon anonyme (page + minute, rien d'autre).</span></p>
+        <button type="button" data-optout-toggle>Ne pas me compter</button>
+      </div>
+      <nav aria-label="Informations légales">
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="/confidentialite">Politique de confidentialité</a>
+        <a href="/stats">Statistiques publiques</a>
+        <a href="/jury">Page de test du jury</a>
+      </nav>
+      <p class="fineprint">Pas de bannière cookies ici. Pas parce qu'on l'a cachée : parce qu'il n'y a rien à accepter. <a href="/detective">Vérifie toi-même.</a></p>
+    </footer>
+  </body>
+</html>

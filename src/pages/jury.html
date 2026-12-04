@@ -1,0 +1,27 @@
+<!--
+title: Page de test du jury — Conforme by Design
+description: Page de test pour vérifier que la mesure d'audience enregistre réellement les visites.
+share: La page de test du jury de Conforme by Design
+scripts: jury.js
+-->
+<p class="kicker">Bonjour le jury 👋</p>
+<h1>Page de test de la mesure d'audience</h1>
+<p class="lead">Votre visite de cette page vient d'être envoyée à notre compteur. Vérifiez qu'elle apparaît dans les statistiques&nbsp;:</p>
+
+<div class="card">
+  <p data-jury-status aria-live="polite">Envoi en cours…</p>
+  <ol>
+    <li>Notez l'heure affichée ci-dessus.</li>
+    <li>Ouvrez les <a href="/stats">statistiques publiques</a> (accès libre, sans compte).</li>
+    <li>Dans « Les 30 dernières visites », la ligne <code>/jury</code> à cette minute apparaît en haut, suivie de <code>/stats</code>. Le compteur «&nbsp;/jury&nbsp;» du tableau a augmenté de 1.</li>
+  </ol>
+  <p><a class="btn primary" href="/stats">Voir les statistiques →</a></p>
+</div>
+
+<div class="card">
+  <h2>Ce qui vient d'être envoyé (vraiment tout)</h2>
+  <pre class="mono">POST /api/hit
+{"p":"/jury"}</pre>
+  <p>Pas de cookie, pas d'identifiant, pas de stockage dans votre navigateur. Le serveur enregistre <code>/jury</code> et la minute, rien d'autre (ni adresse IP, ni navigateur). Vous pouvez le constater dans l'onglet Réseau des outils de développement, ou avec <a href="/detective">l'inspecteur Tracker</a>.</p>
+  <p class="fineprint">Si votre navigateur envoie Global Privacy Control ou Do Not Track, ou si vous avez cliqué «&nbsp;Ne pas me compter&nbsp;», la visite n'est volontairement pas comptée&nbsp;: le message ci-dessus vous le signale.</p>
+</div>

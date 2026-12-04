@@ -1,0 +1,39 @@
+<!--
+title: Statistiques publiques — Conforme by Design
+description: L'audience du site, en direct et en accès libre : pages vues par page et dernières visites (page + minute, sans aucun identifiant).
+share: Les stats de ce site sont publiques. Et elles ne savent pas qui tu es.
+scripts: stats.js
+-->
+<p class="kicker"><span class="live-dot" aria-hidden="true"></span>En direct, actualisé toutes les 10 secondes</p>
+<h1>Nos statistiques, en accès libre</h1>
+<p class="lead">On mesure l'audience pour savoir quelles pages sont utiles. Et comme on n'a rien à cacher, tout le monde peut voir les chiffres. Aucun compte, aucun mot de passe.</p>
+
+<p data-error hidden class="card">⚠️ Les statistiques ne répondent pas pour l'instant. Nouvel essai dans 10 secondes.</p>
+
+<div class="grid">
+  <div class="card"><p>Aujourd'hui (heure de Paris)</p><p class="big-number" data-total-today>…</p></div>
+  <div class="card"><p>7 derniers jours</p><p class="big-number" data-total-7>…</p></div>
+  <div class="card"><p>Depuis le début (13 mois max)</p><p class="big-number" data-total-all>…</p></div>
+</div>
+
+<h2>Pages vues, par page</h2>
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Page</th><th>Aujourd'hui</th><th>7 jours</th><th>Total</th></tr></thead>
+    <tbody data-pages></tbody>
+  </table>
+</div>
+
+<h2>Les 30 dernières visites</h2>
+<div class="card">
+  <p class="fineprint">Chaque ligne = une page vue, avec la minute (heure de Paris). C'est <strong>exactement</strong> tout ce qui est enregistré&nbsp;: pas d'IP, pas de navigateur, pas d'identifiant. Les nouvelles lignes s'affichent en vert.</p>
+  <ol class="recent" data-recent></ol>
+  <p class="fineprint" data-updated></p>
+</div>
+
+<div class="meme">
+  <div class="emoji" aria-hidden="true">📊🙈</div>
+  <p class="cap">On sait combien vous êtes.</p>
+  <p class="cap">On ne sait pas qui vous êtes.</p>
+</div>
+<p>Comment ça marche&nbsp;: chaque page envoie à notre serveur une seule information, son adresse (par exemple <code>/cookies</code>). Le serveur enregistre cette adresse et la minute, puis supprime automatiquement tout ce qui a plus de 13 mois. Les visites ne sont pas comptées si tu as cliqué «&nbsp;Ne pas me compter&nbsp;» ou si ton navigateur envoie le signal Global Privacy Control / Do Not Track. Détails&nbsp;: <a href="/confidentialite#mesure">politique de confidentialité</a>. Données brutes&nbsp;: <a href="/api/stats">/api/stats</a> (JSON).</p>

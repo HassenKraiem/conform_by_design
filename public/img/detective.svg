@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t"><title id="t">L'inspecteur Tracker et sa loupe</title>
+<ellipse cx="110" cy="70" rx="78" ry="18" fill="#4b3a2a" stroke="#1d1a2b" stroke-width="6"/>
+<path d="M58 70q4-46 52-46t52 46" fill="#6b5440" stroke="#1d1a2b" stroke-width="6"/>
+<rect x="56" y="58" width="108" height="12" fill="#2b2118"/>
+<circle cx="110" cy="122" r="50" fill="#ffd9b3" stroke="#1d1a2b" stroke-width="6"/>
+<g fill="#1d1a2b"><circle cx="92" cy="118" r="6"/><circle cx="128" cy="118" r="6"/></g>
+<path d="M84 104l16 4M136 104l-16 4" stroke="#1d1a2b" stroke-width="5" stroke-linecap="round"/>
+<path d="M94 146q16 -8 32 0" fill="none" stroke="#1d1a2b" stroke-width="5" stroke-linecap="round"/>
+<path d="M80 172h60l14 52H66z" fill="#c9a26b" stroke="#1d1a2b" stroke-width="6"/>
+<circle cx="182" cy="168" r="30" fill="#bfe6ff" fill-opacity=".6" stroke="#1d1a2b" stroke-width="7"/>
+<path d="M160 190l-26 26" stroke="#1d1a2b" stroke-width="10" stroke-linecap="round"/>
+<text x="182" y="176" font-size="24" text-anchor="middle" font-family="system-ui">?</text>
+</svg>

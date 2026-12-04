@@ -1,0 +1,84 @@
+<!--
+title: Biscuit t'explique les cookies — Conforme by Design
+description: Cookies nécessaires, traceurs soumis au consentement, bannières trompeuses : ce que dit la loi, expliqué par un cookie.
+share: Un cookie m'a expliqué les cookies. Et la bannière qui dit "NOOON" quand tu refuses.
+scripts: cookies.js
+-->
+<section class="hero">
+  <div>
+    <p class="kicker">Cours magistral (par un biscuit)</p>
+    <h1>Salut, moi c'est Biscuit.</h1>
+    <p class="lead">Je suis un cookie. Pas le genre qu'on mange&nbsp;: le genre qu'un site dépose dans ton navigateur. Certains d'entre nous sont gentils. D'autres te suivent partout comme ton ex sur Instagram.</p>
+  </div>
+  <img src="/img/cookie.svg" alt="Biscuit, un cookie dessiné avec de grands yeux" width="220" height="220" class="float" />
+</section>
+
+<h2>La règle, en une phrase</h2>
+<div class="card">
+  <p><strong>Avant de déposer ou de lire quoi que ce soit dans ton navigateur, un site doit te demander ton accord</strong>, sauf si c'est strictement nécessaire au service que tu demandes. C'est l'article 82 de la loi Informatique et Libertés (qui transpose la directive européenne « ePrivacy »).</p>
+</div>
+
+<h2>Gentils cookies vs cookies collants</h2>
+<div class="grid">
+  <div class="card">
+    <h3>😇 Pas besoin de ton accord</h3>
+    <p>Selon la CNIL, quand ils servent uniquement à&nbsp;:</p>
+    <ul>
+      <li>te garder connecté·e, sécuriser le site&nbsp;;</li>
+      <li>retenir ton panier d'achat&nbsp;;</li>
+      <li>retenir tes préférences d'affichage (langue…)&nbsp;;</li>
+      <li>répartir la charge entre serveurs&nbsp;;</li>
+      <li>retenir ton choix sur les cookies (ironique, non&nbsp;?)&nbsp;;</li>
+      <li>certaines mesures d'audience, si elles respectent des conditions strictes.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>😈 Ton accord obligatoire</h3>
+    <ul>
+      <li>publicité ciblée, profilage&nbsp;;</li>
+      <li>boutons et widgets de réseaux sociaux (ils te pistent même sans clic)&nbsp;;</li>
+      <li>vidéos ou contenus intégrés qui déposent leurs propres traceurs&nbsp;;</li>
+      <li>outils d'analyse qui ne respectent pas les conditions d'exemption (croisement de données, suivi multi-sites…).</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Le musée des bannières</h2>
+<p>Deux bannières de démonstration. Clique, il ne se passe rien de réel&nbsp;: elles ne déposent rien et ne chargent rien.</p>
+<div class="grid">
+  <div class="banner-demo evil">
+    <span class="label">❌ La bannière toxique</span>
+    <p>Nous et nos 847 partenaires tenons à votre vie privée ❤️ (mais surtout à vos données).</p>
+    <button type="button" class="accept" data-answer="evil-accept">TOUT ACCEPTER ET CONTINUER</button>
+    <a href="#" class="refuse-link" data-answer="evil-refuse">paramétrer mes préférences (14 écrans)</a>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="banner-demo fair">
+    <span class="label">✅ La bannière honnête</span>
+    <p>On aimerait mesurer l'audience avec un outil qui nécessite ton accord. Ok pour toi&nbsp;?</p>
+    <div class="row">
+      <button type="button" data-answer="fair-accept">Accepter</button>
+      <button type="button" data-answer="fair-refuse">Refuser</button>
+    </div>
+    <p class="result" aria-live="polite"></p>
+  </div>
+</div>
+<div class="card">
+  <h3>Ce qui rend la seconde légale (et pas la première)</h3>
+  <ul>
+    <li><strong>Refuser doit être aussi simple qu'accepter</strong>&nbsp;: même niveau, même taille, même nombre de clics.</li>
+    <li>Aucun traceur avant le choix. Pas de «&nbsp;en continuant à naviguer, vous acceptez&nbsp;».</li>
+    <li>Une information claire sur les finalités et sur qui reçoit les données.</li>
+    <li>Retirer son accord doit être aussi facile que le donner, à tout moment.</li>
+    <li>La CNIL recommande en plus de ne pas redemander trop vite après un refus (elle cite 6 mois comme durée raisonnable de conservation du choix).</li>
+  </ul>
+</div>
+
+<h2>Et ici&nbsp;?</h2>
+<div class="drake" role="img" aria-label="Meme : non à une bannière cookies, oui à ne pas avoir de cookies du tout">
+  <div class="face" aria-hidden="true">🙅</div>
+  <div class="no">Faire une très belle bannière cookies</div>
+  <div class="face" aria-hidden="true">😎</div>
+  <div class="yes">Ne pas avoir de cookies, donc pas de bannière</div>
+</div>
+<p>Notre mesure d'audience ne dépose rien dans ton navigateur&nbsp;: elle envoie juste le nom de la page à notre serveur. Pas de lecture ni d'écriture sur ton appareil, donc pas de consentement à demander. Et elle respecte en plus les conditions d'exemption de la CNIL. Les détails sont dans la <a href="/confidentialite#mesure">politique de confidentialité</a>.</p>

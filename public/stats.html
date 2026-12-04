@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Statistiques publiques — Conforme by Design</title>
+    <meta name="description" content="L'audience du site, en direct et en accès libre : pages vues par page et dernières visites (page + minute, sans aucun identifiant)." />
+    <link rel="canonical" href="https://conforme-by-design.vercel.app/stats" />
+    <meta property="og:title" content="Statistiques publiques — Conforme by Design" />
+    <meta property="og:description" content="L'audience du site, en direct et en accès libre : pages vues par page et dernières visites (page + minute, sans aucun identifiant)." />
+    <meta property="og:url" content="https://conforme-by-design.vercel.app/stats" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://conforme-by-design.vercel.app/img/og.png" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/measure.js" defer></script>
+    <script src="/js/site.js" defer></script>
+    <script src="/js/stats.js" defer></script>
+  </head>
+  <body data-page="stats">
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="top">
+      <a class="logo" href="/" aria-label="Conforme by Design, accueil">
+        <img src="/img/favicon.svg" alt="" width="32" height="32" />
+        <span>Conforme <em>by Design</em></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="/detective">L'inspecteur</a>
+        <a href="/cookies">Les cookies</a>
+        <a href="/droits">Tes droits</a>
+        <a href="/stats">Statistiques</a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+<p class="kicker"><span class="live-dot" aria-hidden="true"></span>En direct, actualisé toutes les 10 secondes</p>
+<h1>Nos statistiques, en accès libre</h1>
+<p class="lead">On mesure l'audience pour savoir quelles pages sont utiles. Et comme on n'a rien à cacher, tout le monde peut voir les chiffres. Aucun compte, aucun mot de passe.</p>
+
+<p data-error hidden class="card">⚠️ Les statistiques ne répondent pas pour l'instant. Nouvel essai dans 10 secondes.</p>
+
+<div class="grid">
+  <div class="card"><p>Aujourd'hui (heure de Paris)</p><p class="big-number" data-total-today>…</p></div>
+  <div class="card"><p>7 derniers jours</p><p class="big-number" data-total-7>…</p></div>
+  <div class="card"><p>Depuis le début (13 mois max)</p><p class="big-number" data-total-all>…</p></div>
+</div>
+
+<h2>Pages vues, par page</h2>
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Page</th><th>Aujourd'hui</th><th>7 jours</th><th>Total</th></tr></thead>
+    <tbody data-pages></tbody>
+  </table>
+</div>
+
+<h2>Les 30 dernières visites</h2>
+<div class="card">
+  <p class="fineprint">Chaque ligne = une page vue, avec la minute (heure de Paris). C'est <strong>exactement</strong> tout ce qui est enregistré&nbsp;: pas d'IP, pas de navigateur, pas d'identifiant. Les nouvelles lignes s'affichent en vert.</p>
+  <ol class="recent" data-recent></ol>
+  <p class="fineprint" data-updated></p>
+</div>
+
+<div class="meme">
+  <div class="emoji" aria-hidden="true">📊🙈</div>
+  <p class="cap">On sait combien vous êtes.</p>
+  <p class="cap">On ne sait pas qui vous êtes.</p>
+</div>
+<p>Comment ça marche&nbsp;: chaque page envoie à notre serveur une seule information, son adresse (par exemple <code>/cookies</code>). Le serveur enregistre cette adresse et la minute, puis supprime automatiquement tout ce qui a plus de 13 mois. Les visites ne sont pas comptées si tu as cliqué «&nbsp;Ne pas me compter&nbsp;» ou si ton navigateur envoie le signal Global Privacy Control / Do Not Track. Détails&nbsp;: <a href="/confidentialite#mesure">politique de confidentialité</a>. Données brutes&nbsp;: <a href="/api/stats">/api/stats</a> (JSON).</p>
+    </main>
+
+    <section class="share" aria-labelledby="share-title">
+      <h2 id="share-title">Partager cette page <span class="aside">(sans qu'aucun réseau social ne le sache avant ton clic)</span></h2>
+      <ul class="share-list">
+        <li><a class="share-btn x" href="https://x.com/intent/tweet?text=Les%20stats%20de%20ce%20site%20sont%20publiques.%20Et%20elles%20ne%20savent%20pas%20qui%20tu%20es.&amp;url=https%3A%2F%2Fconforme-by-design.vercel.app%2Fstats" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fconforme-by-design.vercel.app%2Fstats" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fconforme-by-design.vercel.app%2Fstats" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a class="share-btn bluesky" href="https://bsky.app/intent/compose?text=Les%20stats%20de%20ce%20site%20sont%20publiques.%20Et%20elles%20ne%20savent%20pas%20qui%20tu%20es.%20https%3A%2F%2Fconforme-by-design.vercel.app%2Fstats" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+        <li><a class="share-btn whatsapp" href="https://wa.me/?text=Les%20stats%20de%20ce%20site%20sont%20publiques.%20Et%20elles%20ne%20savent%20pas%20qui%20tu%20es.%20https%3A%2F%2Fconforme-by-design.vercel.app%2Fstats" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a class="share-btn mail" href="mailto:?subject=Les%20stats%20de%20ce%20site%20sont%20publiques.%20Et%20elles%20ne%20savent%20pas%20qui%20tu%20es.&amp;body=https%3A%2F%2Fconforme-by-design.vercel.app%2Fstats">E-mail</a></li>
+        <li><button class="share-btn native" type="button" hidden>Partager…</button></li>
+        <li><button class="share-btn copy" type="button" data-url="https://conforme-by-design.vercel.app/stats">Copier le lien</button></li>
+      </ul>
+      <p class="fineprint">Ce sont de simples liens : aucun bouton « J'aime », aucun script ni image de réseau social n'est chargé. Le réseau choisi ne reçoit quelque chose qu'au moment où tu cliques. <a href="/confidentialite#partage">Détails</a></p>
+    </section>
+
+    <footer class="bottom">
+      <div class="optout" data-optout>
+        <p><strong>Mesure d'audience :</strong> <span data-optout-state>ta visite est comptée de façon anonyme (page + minute, rien d'autre).</span></p>
+        <button type="button" data-optout-toggle>Ne pas me compter</button>
+      </div>
+      <nav aria-label="Informations légales">
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="/confidentialite">Politique de confidentialité</a>
+        <a href="/stats">Statistiques publiques</a>
+        <a href="/jury">Page de test du jury</a>
+      </nav>
+      <p class="fineprint">Pas de bannière cookies ici. Pas parce qu'on l'a cachée : parce qu'il n'y a rien à accepter. <a href="/detective">Vérifie toi-même.</a></p>
+    </footer>
+  </body>
+</html>
