@@ -183,3 +183,4 @@ pre.mono { background: #0f0d18; color: #b8ffcf; padding: 12px; border-radius: 10
 .legal td, .legal th { overflow-wrap: anywhere; }
 .legal table th { width: 9em; }
 @media (max-width: 560px) { .legal table th { width: auto; } .legal table { font-size: 0.88rem; } }
+.legal p, .legal li { overflow-wrap: anywhere; }
