@@ -10,4 +10,6 @@ sans traceur, mesure d'audience anonyme maison (sans cookie, consultable publiqu
 - `supabase/schema.sql` : table `hits`, vue `hit_stats`, accès public bloqué
 - `vercel.json` : région Paris, Content-Security-Policy `default-src 'self'`, en-têtes de sécurité
 
+En local : `npm run dev` → http://localhost:3000 (statistiques en mémoire, la base de production n'est jamais touchée).
+
 Variables d'environnement (Vercel, côté serveur uniquement) : `SUPABASE_URL`, `SUPABASE_SECRET_KEY`.
