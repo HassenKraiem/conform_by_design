@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Conforme by Design — Rapport de conformité — midnight_invaders</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font: 9pt/1.34 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: #1d1a2b; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 1mm; }
+  h2 { font-size: 11.5pt; margin: 3.4mm 0 1.4mm; padding-bottom: 0.8mm; border-bottom: 2px solid #6b3cff; color: #2b1d6b; }
+  h3 { font-size: 9.8pt; margin: 2.6mm 0 1mm; }
+  p { margin: 1.2mm 0; }
+  ul { margin: 1mm 0; padding-left: 4.5mm; }
+  li { margin: 0.5mm 0; }
+  a { color: #4a22d6; text-decoration: none; }
+  code { font: 8.4pt ui-monospace, Menlo, Consolas, monospace; background: #f1edff; padding: 0 1mm; border-radius: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0; font-size: 7.9pt; }
+  th, td { border: 1px solid #c9c3e0; padding: 0.9mm 1.4mm; text-align: left; vertical-align: top; }
+  th { background: #f1edff; }
+  .sub { color: #5d5872; margin-bottom: 2mm; }
+  .box { border: 1.5px solid #6b3cff; border-radius: 2mm; padding: 2mm 3mm; background: #faf8ff; margin: 2mm 0; }
+  .ok { color: #0a7a4f; font-weight: 700; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .small { font-size: 8pt; color: #5d5872; }
+  .tag { display: inline-block; border: 1px solid #0a7a4f; color: #0a7a4f; border-radius: 3mm; padding: 0 2mm; font-size: 8pt; font-weight: 700; margin-right: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <h1>Conforme by Design — Rapport de conformité</h1>
+  <p class="sub">Équipe <strong>midnight_invaders</strong> (Hassen Kraiem) · Nuit de l'Info 2026 · défi proposé par l'IUT de Bayonne et du Pays Basque · version du 4 décembre 2026</p>
+  <p><span class="tag">0 cookie</span><span class="tag">0 requête vers un tiers</span><span class="tag">0 identifiant</span><span class="tag">mesure d'audience publique</span><span class="tag">65/65 tests sur le site en ligne</span></p>
+
+  <h2>1. Accès pour le jury</h2>
+  <table>
+    <tr><th style="width:30%">Site</th><td><a href="https://conforme-by-design.vercel.app">https://conforme-by-design.vercel.app</a></td></tr>
+    <tr><th>Statistiques (lecture, sans compte)</th><td><a href="https://conforme-by-design.vercel.app/stats">https://conforme-by-design.vercel.app/stats</a> — actualisées toutes les 10 s · données brutes JSON&nbsp;: <a href="https://conforme-by-design.vercel.app/api/stats">/api/stats</a></td></tr>
+    <tr><th>Page de test à visiter</th><td><a href="https://conforme-by-design.vercel.app/jury">https://conforme-by-design.vercel.app/jury</a></td></tr>
+    <tr><th>Documents légaux</th><td><a href="https://conforme-by-design.vercel.app/mentions-legales">/mentions-legales</a> · <a href="https://conforme-by-design.vercel.app/confidentialite">/confidentialite</a> (liens dans le pied de chaque page)</td></tr>
+    <tr><th>Code source (MIT)</th><td><a href="https://github.com/HassenKraiem/conform_by_design">https://github.com/HassenKraiem/conform_by_design</a></td></tr>
+  </table>
+  <div class="box">
+    <strong>Vérifier qu'une visite est enregistrée&nbsp;:</strong> (1) ouvrir <code>/jury</code>&nbsp;: la page affiche «&nbsp;Visite enregistrée&nbsp;: /jury à HH:MM&nbsp;»&nbsp;; (2) ouvrir <code>/stats</code>&nbsp;: dans «&nbsp;Les 30 dernières visites&nbsp;», la ligne <code>/jury</code> à cette minute apparaît en tête (juste sous <code>/stats</code>), et le compteur de la ligne <code>/jury</code> du tableau augmente de 1.
+    <br /><span class="small">Volontairement non comptées&nbsp;: navigateur envoyant Global Privacy Control ou Do Not Track, ou visiteur ayant cliqué «&nbsp;Ne pas me compter&nbsp;». La page <code>/jury</code> l'indique alors explicitement. Les statistiques contiennent aussi nos visites de test.</span>
+  </div>
+
+  <h2>2. Architecture « privacy by design » (RGPD art. 25)</h2>
+  <ul>
+    <li><strong>Site statique</strong> (HTML, CSS, JavaScript sans framework ni dépendance), hébergé sur Vercel. Polices système (aucune police Google), illustrations créées par l'équipe et servies par le site, aucun lecteur vidéo, aucun widget, aucun script externe.</li>
+    <li><strong>Interdiction technique des tiers</strong>&nbsp;: en-tête <code>Content-Security-Policy: default-src 'self'</code> sur toutes les réponses&nbsp;; le navigateur refuse tout chargement depuis un autre domaine. Également&nbsp;: HSTS, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, <code>Permissions-Policy</code> (géolocalisation, caméra, micro, Topics désactivés).</li>
+    <li><strong>Mesure d'audience maison</strong>&nbsp;: <code>public/js/measure.js</code> envoie à notre serveur une seule requête <code>POST /api/hit {"p":"/page"}</code>, sans cookie. La fonction serveur <code>api/hit.ts</code> (région Paris) enregistre le chemin de la page et la minute dans une base Supabase située à Paris (AWS eu-west-3), puis efface les entrées de plus de 13 mois. Aucun stockage d'adresse IP, de User-Agent, de page de provenance ni d'identifiant.</li>
+    <li><strong>Partage</strong>&nbsp;: liens directs vers X, LinkedIn, Facebook, Bluesky, WhatsApp, e-mail, plus le menu de partage natif de l'appareil et «&nbsp;Copier le lien&nbsp;». Rien n'est chargé depuis les réseaux sociaux.</li>
+    <li><strong>Droit d'opposition intégré</strong>&nbsp;: bouton «&nbsp;Ne pas me compter&nbsp;» dans le pied de chaque page&nbsp;; GPC/DNT respectés dans le navigateur <em>et</em> sur le serveur.</li>
+    <li><strong>Base de données fermée</strong>&nbsp;: sécurité au niveau des lignes (RLS) activée, aucun droit pour les clés publiques (<code>anon</code>, <code>authenticated</code>)&nbsp;; seule la fonction serveur, avec une clé secrète stockée dans Vercel, peut lire et écrire. Les statistiques publiques passent par <code>/api/stats</code>, qui ne renvoie que des agrégats et les 30 dernières paires «&nbsp;page + minute&nbsp;».</li>
+    <li><strong>Ton pédagogique</strong>&nbsp;: les pages de vulgarisation (inspecteur de traceurs en direct, «&nbsp;Biscuit&nbsp;» le cookie, droits RGPD en memes) utilisent l'humour, mais aucun bouton ni choix n'est déguisé&nbsp;; les documents légaux restent sobres et précis. Les memes sont recréés en texte et émojis&nbsp;: aucune image tierce.</li>
+  </ul>
+  <h2>4. Partage sur les réseaux sociaux — implémentation et implications</h2>
+  <ul>
+    <li><strong>Implémentation&nbsp;:</strong> balises <code>&lt;a href&gt;</code> générées au build avec l'URL de la page encodée (<code>x.com/intent/tweet</code>, <code>linkedin.com/sharing/share-offsite</code>, <code>facebook.com/sharer/sharer.php</code>, <code>bsky.app/intent/compose</code>, <code>wa.me</code>, <code>mailto:</code>), avec <code>rel="noopener noreferrer"</code>&nbsp;; boutons en texte stylés en CSS, sans icône externe. Le bouton «&nbsp;Partager…&nbsp;» utilise l'API Web Share de l'appareil (affiché seulement si elle existe)&nbsp;; «&nbsp;Copier le lien&nbsp;» utilise le presse-papiers. Les six liens fonctionnent même sans JavaScript.</li>
+    <li><strong>Implications juridiques&nbsp;:</strong> selon la CNIL, les boutons et widgets de réseaux sociaux qui déposent ou lisent des traceurs exigent un consentement préalable, car ils permettent de suivre l'internaute même sans clic. Nos liens ne chargent rien depuis les réseaux sociaux&nbsp;: aucune donnée n'est transmise avant l'action volontaire de l'utilisateur, il n'y a pas de traceur et donc pas de consentement à recueillir. Au clic, l'utilisateur quitte le site&nbsp;: le réseau devient responsable de ses propres traitements, ce que la politique de confidentialité précise (§ 6). <code>noreferrer</code> limite en plus l'information transmise sur la page d'origine.</li>
+  </ul>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <h2>3. Registre des activités de traitement (RGPD art. 30)</h2>
+  <p><strong>Responsable du traitement&nbsp;:</strong> équipe midnight_invaders (éditeur non professionnel) — directeur de la publication&nbsp;: Hassen Kraiem — contact&nbsp;: kraiemhassen26@gmail.com. Pas de DPO désigné (non obligatoire). Registre tenu à jour avec le code&nbsp;; dernière mise à jour&nbsp;: 4 décembre 2026.</p>
+  <table>
+    <thead>
+      <tr><th style="width:13%">Traitement</th><th style="width:15%">Finalité</th><th style="width:11%">Base légale</th><th style="width:17%">Données et personnes</th><th style="width:17%">Destinataires, sous-traitants</th><th style="width:11%">Durée</th><th style="width:16%">Transferts, sécurité</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Hébergement et sécurité</strong></td>
+        <td>Délivrer les pages, faire fonctionner et sécuriser le site, diagnostiquer les erreurs.</td>
+        <td>Intérêt légitime (6.1.f).</td>
+        <td>Visiteurs&nbsp;: adresse IP, User-Agent, URL, horodatage (journaux techniques de l'hébergeur).</td>
+        <td>Équipe&nbsp;; Vercel Inc. (sous-traitant, DPA Vercel).</td>
+        <td>Journaux consultables 1&nbsp;h (offre Hobby)&nbsp;; données d'infrastructure selon la politique de Vercel.</td>
+        <td>Vercel, société américaine&nbsp;: Data Privacy Framework UE–États-Unis et clauses contractuelles types. Fonctions à Paris (cdg1), fichiers statiques servis par le réseau mondial de Vercel. HTTPS et HSTS.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Mesure d'audience</strong></td>
+        <td>Compter les vues par page pour améliorer le site&nbsp;; statistiques publiques agrégées.</td>
+        <td>Intérêt légitime (6.1.f)&nbsp;; pas de consentement (voir § 6).</td>
+        <td>Chemin de la page et minute de la visite. Aucun identifiant, ni IP, ni User-Agent, ni page de provenance.</td>
+        <td>Équipe&nbsp;; Supabase Pte. Ltd. (sous-traitant, DPA et clauses contractuelles types intégrés à ses conditions)&nbsp;; Vercel (exécution).</td>
+        <td>13 mois, effacement automatique à chaque enregistrement (fonction de purge en secours).</td>
+        <td>Base à Paris (AWS eu-west-3), avec données et sauvegardes dans la région. RLS activée, aucun accès public, clé secrète côté serveur, liste fermée de pages acceptées, origine vérifiée.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Préférence d'opposition</strong></td>
+        <td>Se souvenir qu'un visiteur ne veut pas être compté.</td>
+        <td>Demande de la personne&nbsp;; stockage strictement nécessaire à ce service (LIL art. 82).</td>
+        <td>Clé <code>cbd-optout</code> = date du choix, dans le <code>localStorage</code> du visiteur, créée seulement sur son clic.</td>
+        <td>Aucun&nbsp;: la donnée ne quitte jamais l'appareil.</td>
+        <td>Jusqu'au retour au comptage ou à l'effacement par la personne, 13 mois maximum (expiration codée).</td>
+        <td>Aucun transfert.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Contact et exercice des droits</strong></td>
+        <td>Répondre aux messages et aux demandes d'exercice de droits.</td>
+        <td>Obligation légale (6.1.c, art. 12)&nbsp;; intérêt légitime (6.1.f) pour les autres messages.</td>
+        <td>Personnes qui écrivent&nbsp;: adresse e-mail, nom éventuel, contenu du message.</td>
+        <td>Équipe&nbsp;; Google (Gmail), via Google Ireland Limited.</td>
+        <td>12 mois après la clôture de la demande.</td>
+        <td>Données pouvant être traitées par Google hors UE (Google LLC certifiée au Data Privacy Framework).</td>
+      </tr>
+      <tr>
+        <td><strong>— Partage social</strong></td>
+        <td colspan="6">Aucun traitement par l'éditeur&nbsp;: de simples liens, sans script ni ressource des réseaux sociaux. Après le clic, le réseau choisi traite les données sous sa propre responsabilité&nbsp;; nous ne recevons rien en retour.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small">Aucune donnée sensible (art. 9), aucun profilage, aucune décision automatisée, aucun croisement de fichiers, aucune donnée vendue ou cédée. Mesures transverses&nbsp;: minimisation (art. 5.1.c), limitation de la conservation (art. 5.1.e), protection dès la conception et par défaut (art. 25). L'information des personnes (art. 13) est donnée dans la politique de confidentialité, qui reprend ce registre traitement par traitement.</p>
+
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <h2>5. Mesure d'audience — implémentation</h2>
+  <ul>
+    <li><strong>Côté navigateur</strong> (<code>measure.js</code>, 28 lignes)&nbsp;: si le visiteur n'a pas refusé et que GPC/DNT ne sont pas activés, une requête <code>fetch('/api/hit', {method:'POST', credentials:'omit', body:{"p": location.pathname}})</code>. Rien n'est écrit dans le navigateur.</li>
+    <li><strong>Côté serveur</strong> (<code>api/hit.ts</code>)&nbsp;: (1) ignore la requête si l'en-tête <code>Sec-GPC: 1</code> ou <code>DNT: 1</code> est présent&nbsp;; (2) refuse les origines étrangères (403) et les chemins hors de la liste des 8 pages (400)&nbsp;; (3) insère <code>{path, created_at}</code> avec l'horodatage tronqué à la minute&nbsp;; (4) supprime les lignes de plus de 13 mois. L'adresse IP transite par l'infrastructure de l'hébergeur mais n'est jamais lue ni enregistrée par notre code.</li>
+    <li><strong>Lecture</strong>&nbsp;: <code>api/stats.ts</code> renvoie les totaux (aujourd'hui, heure de Paris&nbsp;; 7 jours&nbsp;; total) par page, issus de la vue SQL <code>hit_stats</code>, et les 30 dernières paires page + minute. La page <code>/stats</code> les affiche et s'actualise toutes les 10 s&nbsp;: c'est l'accès en lecture fourni au jury, sans compte.</li>
+    <li><strong>Pourquoi un outil maison plutôt qu'un service tiers&nbsp;:</strong> aucun script tiers (Umami, Matomo ou Plausible ajouteraient un domaine externe et un sous-traitant de plus), maîtrise complète de ce qui est collecté, et statistiques consultables publiquement. Contrepartie assumée&nbsp;: pas de visiteurs uniques, de durée de visite ni de provenance, car les mesurer exigerait un identifiant.</li>
+  </ul>
+
+  <h2>6. Consentement : non requis — analyse</h2>
+  <h3>a) Ce que dit la loi</h3>
+  <p>L'article 82 de la loi Informatique et Libertés (transposition de la directive ePrivacy) impose le consentement avant toute <em>écriture</em> d'informations dans l'équipement de l'utilisateur ou tout <em>accès</em> à des informations déjà stockées, sauf si cette opération est strictement nécessaire au service demandé. Notre mesure d'audience <strong>n'écrit ni ne lit rien sur l'appareil</strong>&nbsp;: elle transmet seulement le chemin de la page, comme le ferait une requête HTTP ordinaire. L'article 82 ne s'applique donc pas à elle. La seule lecture sur l'appareil, celle de la clé <code>cbd-optout</code>, ne sert qu'à respecter un refus exprimé par l'utilisateur&nbsp;: elle est strictement nécessaire au service qu'il demande. Le RGPD s'applique malgré tout à la marge (passage de l'adresse IP par l'hébergeur)&nbsp;: base légale de l'intérêt légitime, information donnée, opposition possible.</p>
+  <h3>b) Ce que recommande la CNIL : conditions d'exemption vérifiées une par une</h3>
+  <p>Par sécurité, nous vérifions aussi les conditions que la CNIL pose pour exempter de consentement une mesure d'audience (cnil.fr/fr/solutions-pour-la-mesure-daudience), même si elles visent surtout les solutions qui déposent un traceur&nbsp;:</p>
+  <table>
+    <thead><tr><th style="width:30%">Condition CNIL</th><th style="width:45%">Notre implémentation</th><th style="width:25%">Où le vérifier</th></tr></thead>
+    <tbody>
+      <tr><td>Finalité strictement limitée à la mesure d'audience du site, pour le compte exclusif de l'éditeur</td><td>Seul usage&nbsp;: compter les vues par page de ce site. Aucun autre usage, aucun partenaire.</td><td><code>api/hit.ts</code>, politique § 3</td></tr>
+      <tr><td>Données statistiques anonymes uniquement</td><td>Page + minute&nbsp;; aucun identifiant, IP ou User-Agent stocké&nbsp;; impossible de relier deux visites entre elles.</td><td><code>supabase/schema.sql</code>, <code>/api/stats</code></td></tr>
+      <tr><td>Pas de croisement avec d'autres traitements, pas de transmission à des tiers</td><td>Aucun croisement. Seul destinataire&nbsp;: le sous-traitant de stockage (Supabase). Statistiques publiées uniquement sous forme agrégée.</td><td>Registre § 3</td></tr>
+      <tr><td>Pas de suivi de la navigation sur d'autres sites</td><td>Aucun identifiant, donc aucun suivi possible&nbsp;; origine vérifiée côté serveur.</td><td>Test «&nbsp;cross-site hit rejected&nbsp;»</td></tr>
+      <tr><td>Durée de vie du traceur ≤ 13 mois, sans prolongation automatique</td><td>Aucun traceur déposé. La clé d'opposition (choix de l'utilisateur) expire au bout de 13 mois.</td><td><code>measure.js</code>, <code>site.js</code></td></tr>
+      <tr><td>Conservation des données ≤ 25 mois</td><td>13 mois, purge automatique codée.</td><td><code>api/hit.ts</code></td></tr>
+      <tr><td>Information des personnes</td><td>Politique de confidentialité § 3 et § 5, encart sur l'accueil, rappel dans le pied de chaque page, page <code>/stats</code>.</td><td>Site</td></tr>
+    </tbody>
+  </table>
+  <h3>c) Conclusion et points d'incertitude</h3>
+  <p><strong>Ni bannière ni consentement</strong>&nbsp;: il n'y a rien à accepter. Points identifiés honnêtement&nbsp;: (1) un transfert hors UE ne peut être exclu pour les données techniques traitées par Vercel (société américaine, réseau de diffusion mondial), d'où le choix de ne conserver aucune IP&nbsp;; (2) la qualification «&nbsp;anonyme&nbsp;» des paires page + minute est solide pour un usage agrégé, mais sur un site à très faible trafic, une personne qui saurait qu'un tiers a visité une page à une minute précise pourrait en déduire cette visite&nbsp;: nous l'acceptons au regard de l'absence de tout identifiant&nbsp;; (3) la LCEN demande le téléphone de l'hébergeur, que Vercel ne publie pas dans ses documents légaux&nbsp;: les mentions légales donnent ses coordonnées de contact officielles à la place.</p>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <h2>7. Preuves (site en ligne, 4 décembre 2026)</h2>
+  <p>Test automatisé dans Chrome sans interface (Playwright), exécuté sur <strong>https://conforme-by-design.vercel.app</strong> avec un profil vierge&nbsp;: <span class="ok">65 vérifications sur 65 réussies</span>.</p>
+  <table>
+    <thead><tr><th style="width:38%">Vérification</th><th>Résultat observé</th></tr></thead>
+    <tbody>
+      <tr><td>Requêtes vers d'autres domaines (8 pages)</td><td class="ok">Aucune. Toutes les ressources viennent du site.</td></tr>
+      <tr><td>Cookies après visite de toutes les pages</td><td class="ok">0 cookie dans le navigateur&nbsp;; aucun en-tête <code>Set-Cookie</code> sur les pages ni sur l'API.</td></tr>
+      <tr><td><code>localStorage</code>, <code>sessionStorage</code></td><td class="ok">Vides. Après clic sur «&nbsp;Ne pas me compter&nbsp;»&nbsp;: uniquement <code>cbd-optout</code>&nbsp;; supprimée au retour au comptage.</td></tr>
+      <tr><td>Requête de mesure par page</td><td class="ok">Exactement une, <code>POST /api/hit {"p":"/…"}</code>, sans en-tête Cookie.</td></tr>
+      <tr><td>Scénario du jury</td><td class="ok"><code>/jury</code> affiche «&nbsp;Visite enregistrée&nbsp;»&nbsp;; <code>/stats</code> liste <code>/stats</code> puis <code>/jury</code> en tête&nbsp;; le tableau a une ligne <code>/jury</code>.</td></tr>
+      <tr><td>Opposition, GPC, DNT</td><td class="ok">Après refus&nbsp;: plus aucune requête de mesure. Navigateur avec GPC&nbsp;: aucune requête. Serveur&nbsp;: requête <code>Sec-GPC: 1</code> ignorée (204, compteur inchangé).</td></tr>
+      <tr><td>Robustesse du compteur</td><td class="ok">Chemin inconnu → 400&nbsp;; origine étrangère → 403.</td></tr>
+      <tr><td>Partage</td><td class="ok">Les 6 liens portent l'URL encodée de la page&nbsp;; aucune requête vers un réseau avant le clic.</td></tr>
+      <tr><td>En-têtes de sécurité</td><td class="ok">CSP <code>default-src 'self'</code> (et <code>connect-src</code>, <code>font-src</code>, <code>frame-src 'none'</code>…), HSTS, Referrer-Policy, Permissions-Policy, nosniff.</td></tr>
+      <tr><td>Accès direct à la base avec la clé publique</td><td class="ok">Refusé&nbsp;: HTTP 401, code <code>42501</code> «&nbsp;permission denied&nbsp;» sur <code>public.hits</code>.</td></tr>
+      <tr><td>Outils d'analyse de l'hébergeur</td><td class="ok">Vercel Web Analytics et Speed Insights non activés&nbsp;: aucun script injecté, <code>/_vercel/insights/script.js</code> → 404.</td></tr>
+      <tr><td>Erreurs JavaScript ou violations de CSP</td><td class="ok">Aucune.</td></tr>
+      <tr><td>Accessibilité de base, mobile</td><td class="ok">Aucun défilement horizontal à 375 px&nbsp;; lien d'évitement, animations coupées si <code>prefers-reduced-motion</code>.</td></tr>
+    </tbody>
+  </table>
+  <h3>Journal réseau observé (ressources chargées par page, site en ligne)</h3>
+  <table>
+    <tbody>
+      <tr><td style="width:22%"><code>/</code></td><td><code>/css/style.css, /js/measure.js, /js/site.js, /img/favicon.svg, /api/hit</code></td></tr>
+      <tr><td><code>/detective</code></td><td><code>… + /js/detective.js, /img/detective.svg</code></td></tr>
+      <tr><td><code>/cookies</code></td><td><code>… + /js/cookies.js, /img/cookie.svg</code></td></tr>
+      <tr><td><code>/stats</code></td><td><code>… + /js/stats.js, /api/stats</code></td></tr>
+      <tr><td><code>/jury</code></td><td><code>… + /js/jury.js</code></td></tr>
+      <tr><td><code>/droits, /mentions-legales, /confidentialite</code></td><td><code>/css/style.css, /js/measure.js, /js/site.js, /img/favicon.svg, /api/hit</code></td></tr>
+    </tbody>
+  </table>
+  <h3>Vérifiable par le jury sans nous croire sur parole</h3>
+  <ul>
+    <li><a href="https://conforme-by-design.vercel.app/detective">/detective</a>&nbsp;: inspection en direct, dans le navigateur du visiteur, des cookies, du stockage, d'IndexedDB et de tous les domaines contactés par la page.</li>
+    <li>Outils de développement du navigateur&nbsp;: onglet Réseau (un seul domaine) et onglet Application (aucun cookie).</li>
+    <li>Code source public&nbsp;: <code>public/js/measure.js</code>, <code>api/hit.ts</code>, <code>supabase/schema.sql</code>, <code>vercel.json</code>.</li>
+  </ul>
+  <h2>8. Cohérence documents ↔ implémentation</h2>
+  <p>Chaque affirmation des documents légaux correspond à un élément vérifiable&nbsp;: «&nbsp;aucun cookie&nbsp;» (test cookies et en-têtes), «&nbsp;aucun tiers&nbsp;» (CSP et journal réseau), «&nbsp;page + minute uniquement&nbsp;» (schéma SQL et <code>/api/stats</code>), «&nbsp;13 mois&nbsp;» (purge dans <code>api/hit.ts</code>), «&nbsp;opposition et GPC&nbsp;» (tests), «&nbsp;Supabase à Paris&nbsp;» (hôte <code>aws-1-eu-west-3</code>), «&nbsp;fonctions à Paris&nbsp;» (<code>regions: ["cdg1"]</code>). Toute modification du site entraîne la mise à jour simultanée des documents, du registre et de ce rapport.</p>
+</section>
+
+</body>
+</html>
